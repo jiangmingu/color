@@ -1,0 +1,18 @@
+1> what is the different between "for loop" & "while loop"
+- for loop = when you know excatly how many times too loop
+- while loop = when you don't know how many times -- it depends on condition
+
+2> rotate(radians())
+
+rotate(angle) rotates the coordinates system by given angle(in radians)
+
+radians(30) converts 30 degrees into radians
+rotate(radians(30)) rotates the coordinate system 30 degree clockwise
+
+3> with...
+push_matrix()-- saves the current corrdiante system
+inside the block -- you can rotate, translate, or scale freely
+when the with block ends--- it automatically calls pop_matrix(),restoring the original coordinates
+include that with .. you don't have to manually call pop_matrix yourself.
+with push_matrix()
+ 

@@ -1,0 +1,43 @@
+from py5canvas import *
+
+num_cols = 60
+num_rows = 60
+
+def setup():
+    create_canvas(600,600)
+    frame_rate(60)
+
+    global tile_width, tile_height
+    tile_width = width / num_rows
+    tile_height = height / num_cols
+    seed = 12
+    random_seed(seed)
+
+def draw():
+    random_seed(121)
+    background(255)
+    for i in range(num_rows):
+        for j in range(num_cols):
+            push_matrix()
+            x = j*tile_width
+            y = i*tile_height
+
+            translate(x, y) #tile_width,tile_height)
+            draw_tile(i/2, j/2, tile_width, tile_height)
+            pop_matrix()
+
+def draw_tile(rows, cols, cell_width,cell_height):
+    push_matrix()
+    fill(0,255,0)
+    translate(tile_width /2,tile_height/2)
+    #circleircle(0,0,cell_width)
+    #circle(100, 0, 50)
+    pop_matrix()
+    choice = random_int(2)
+    scale(0.5)
+    if choice == 0:
+        circle(cell_width, cell_height,15)
+    elif choice == 1:
+        arc(tile_width,tile_height,10,10,PI,PI/2)
+
+run()
